@@ -636,6 +636,8 @@ export interface MultiplayerModule extends EventEmitter {
     room: MultiplayerRoom | null;
     players: MultiplayerPlayer[];
     isInviteSupported: boolean;
+    // The platform can build a link to the current room, see getInviteLink().
+    isInviteLinkSupported: boolean;
     // Room code from the invite link the game was opened with.
     launchRoomId: string | null;
     // World of syncState without callbacks: the last one set or received.
@@ -660,6 +662,10 @@ export interface MultiplayerModule extends EventEmitter {
     setRegion(region: string): void;
 
     inviteToRoom(options?: MultiplayerInviteOptions): Promise<any>;
+
+    // Link to the current room for the game to share in any way: whoever opens it
+    // starts the game with the room code in launchRoomId.
+    getInviteLink(): Promise<string>;
 
     leaveRoom(): void;
 
