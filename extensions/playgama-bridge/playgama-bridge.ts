@@ -325,8 +325,12 @@ export interface PlayerModule {
     name: string | null;
     photos: string[];
     extra: Record<string, any>;
+    isEditProfileSupported: boolean;
 
     authorize(options?: any): Promise<any>;
+
+    // Opens the platform profile editor; on success name and photos hold the saved values.
+    editProfile(): Promise<any>;
 }
 
 export interface StorageModule {
