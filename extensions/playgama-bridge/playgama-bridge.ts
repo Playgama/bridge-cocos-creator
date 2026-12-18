@@ -580,7 +580,6 @@ export type MultiplayerSyncState =
     | { getState: () => object; applyState: (state: any) => void; updatesPerSecond?: number };
 
 export interface MultiplayerPlayerOptions {
-    playerName?: string;
     playerProperties?: MultiplayerProperties;
     // MULTIPLAYER_TYPE.RELAY by default.
     type?: MULTIPLAYER_TYPE;
